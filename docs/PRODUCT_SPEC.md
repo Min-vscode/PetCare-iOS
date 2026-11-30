@@ -22,11 +22,11 @@ For the first release, keep the primary care actions immediately visible and avo
 2. Select pet type: dog, cat, or other. "Other" must be extensible rather than hard-coded to a closed list.
 3. Enter pet name, breed (optional), birthday/adoption date (optional), and profile photo (optional).
 4. Select goals: care tracking, tips, shared memories, community, or local services.
-5. Create the pet's private space. Offer invitations after the pet profile exists.
+5. Create the pet's shared space (one pet per space). The creator becomes its Owner. Offer invitations after the pet profile exists.
 
 ## 4. Shared pet space
 
-A **Pet Space** is the canonical shared record for one pet. It contains the pet profile, care events, journal entries, and membership list.
+A **Pet Space** is the canonical shared record for exactly one pet. Every invited member contributes to the same pet profile, care history, and chronological memories timeline. There is no separate per-member diary in the initial product: entries are shared with all members who have access. A user may optionally mark a draft as private before publishing in a future release, but published timeline entries are shared.
 
 ### Roles
 
@@ -68,7 +68,7 @@ Each memory entry supports:
 Timeline behavior:
 - Newest first, grouped by day or month.
 - Tap an item to view full-size photo and diary details.
-- Members with edit permission can edit their own entries; owner can moderate/remove entries.
+- Members with edit permission can edit their own entries; owner can moderate/remove entries. All published entries appear in the same shared timeline with author attribution.
 - Preserve the event timestamp separately from the server creation timestamp.
 
 Location privacy:
@@ -140,6 +140,7 @@ A managed backend such as Supabase or Firebase can be evaluated. Choose one befo
 
 ## 10. Acceptance criteria for shared journal
 
+- One pet has one canonical shared space and one shared timeline.
 - Two different signed-in users can join the same pet space with an invitation code.
 - Both users see the same pet profile, journal timeline, and care events after sync.
 - A journal entry displays its photo, caption, event date/time, optional location, and author.
